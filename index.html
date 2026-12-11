@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MekeFlow AI v3 — Geri Kazanılmış Su Hatları İçin Dijital İkiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#hikaye">
+      <span class="logo-wrap" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28">
+          <defs>
+            <linearGradient id="lgLogo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#009c82"/>
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="14" fill="url(#lgLogo)" opacity="0.22"/>
+          <path d="M16 4 C16 4 7 14 7 20 a9 9 0 0 0 18 0 C25 14 16 4 16 4 Z" fill="url(#lgLogo)"/>
+          <path d="M11.5 20.5 Q14 18 16 20.5 T20.5 20.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-txt">MekeFlow <b>AI</b> <span class="ver-pill">v3</span></span>
+    </a>
+
+    <nav id="mainNav">
+      <a href="#hikaye" class="active">Hikâye</a>
+      <a href="#cozum">Çözüm</a>
+      <a href="#ikiz">Canlı İkiz</a>
+      <a href="#cizelge">Çizelge</a>
+      <a href="#senaryo">36 Senaryo</a>
+      <a href="#kalite">Kalite</a>
+      <a href="#anomali">Arıza</a>
+      <a href="#su">Su Bütçesi</a>
+      <a href="#etki">Etki</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn-mini" id="videoModeBtn" title="Video ekran kaydı için sadeleştirilmiş mod">🎬 Video Modu</button>
+      <a class="btn-mini primary" href="#ikiz">▶ Simülasyon</a>
+      <button class="btn-mini icon-btn" id="themeToggle" title="Açık / Koyu tema değiştir" aria-label="Tema değiştir">☀️</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. HİKÂYE & ÖLÇEK KANCASI (VİDEO AÇILIŞI GİBİ) -->
+<section id="hikaye" class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-top reveal">
+      <div class="eyebrow-row">
+        <span class="eyebrow"><span class="pulse-dot"></span> Wilo Water AI Hackathon 2026 · Şehirler</span>
+        <span class="badge-outline">Parametrik Dijital İkiz · İlk Gerçek Vaka: Karapınar–Meke</span>
+      </div>
+      <h1>Atıksuyu geri kazanmak yetmez.<br><span class="hl">Pompaları akıllı yönetmek</span> gerekir.</h1>
+      <p class="lead">Türkiye'de arıtma tesislerinden her gün <b>~17 milyon m³</b> su deşarj ediliyor; ancak yalnızca <b>%4,2</b>'si geri kazanılıyor (2030 hedefi <b>%15</b>). Yeni kurulacak onlarca terfi hattında asıl soru şu: <em>Pompalar güneş, tarife, depo, sulama ve su kalitesiyle aynı anda nasıl işletilecek?</em></p>
+    </div>
+
+    <!-- Ölçek & Problem Hikâye Şeridi -->
+    <div class="story-strip reveal">
+      <div class="story-card">
+        <span class="story-step">01 · ÖLÇEK</span>
+        <div class="story-num">17M m³<span>/gün</span></div>
+        <p>Türkiye'de arıtılan suyun yalnızca <b>%4,2</b>'si yeniden kullanılıyor. 2030 hedefi (%15) onlarca yeni pompalı geri kazanım hattı demek.</p>
+      </div>
+      <div class="story-card">
+        <span class="story-step">02 · SORUN</span>
+        <div class="story-num">5 Kısıt<span>aynı anda</span></div>
+        <p>Klasik seviye aç/kapa (B0) pompayı körlemesine çalıştırır; güneş üretimini, 3 zamanlı tarifeyi, sulama penceresini ve kaliteyi birlikte göremez.</p>
+      </div>
+      <div class="story-card highlight">
+        <span class="story-step">03 · İLK GERÇEK VAKA</span>
+        <div class="story-num">Karapınar–Meke</div>
+        <p>İnşa aşamasındaki <b>8,6 km · 2+1 pompalı</b> hattı açılmadan önce simüle ettik: aynı su ve kaliteyle <b id="storyPct">%16</b> daha düşük elektrik maliyeti.</p>
+      </div>
+    </div>
+
+    <!-- 4 Ana KPI -->
+    <div class="kpi-grid reveal">
+      <div class="kpi-card glow-water">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-val" id="stMF">%16</div>
+        <div class="kpi-lab">Sabit pompalamaya (B1) göre elektrik maliyeti kazancı</div>
+      </div>
+      <div class="kpi-card glow-wilo">
+        <div class="kpi-icon">🧠</div>
+        <div class="kpi-val" id="stAdd">%1,3</div>
+        <div class="kpi-lab">Güçlü kurala (B2+) göre LP ek katkısı (tasarımda <b>%5,1</b>)</div>
+      </div>
+      <div class="kpi-card glow-emerald">
+        <div class="kpi-icon">🛡️</div>
+        <div class="kpi-val" id="stBypass">−%22,5</div>
+        <div class="kpi-lab">Kalite olaylarında baypas edilen su kaybında azalma (B0 → MekeFlow)</div>
+      </div>
+      <div class="kpi-card glow-solar">
+        <div class="kpi-icon">📡</div>
+        <div class="kpi-val">%60 <span>vs %2</span></div>
+        <div class="kpi-lab">Seviye sensörü donmasında CUSUM (AI) vs kural tabanlı yakalama</div>
+      </div>
+    </div>
+
+    <!-- Hero Karşılaştırma Kartı -->
+    <div class="card big glass reveal" id="heroCard">
+      <div class="card-head">
+        <div>
+          <h2>Karapınar–Meke Vakası: Net Elektrik Maliyeti (TL/m³)</h2>
+          <p class="muted small m0">2025 saatlik simülasyonu — tüm politikalar aynı su hacmi, aynı depo sınırları ve aynı kalite kurallarıyla yarışır.</p>
+        </div>
+        <div class="seg-group">
+          <div class="seg" id="segSenaryo" role="tablist" aria-label="Giriş debisi senaryosu"></div>
+          <div class="seg seg-sub" id="segTahmin" role="tablist" aria-label="Güneş tahmini"></div>
+        </div>
+      </div>
+      <div id="heroBars" class="bars"></div>
+      <div class="hero-metrics-strip" id="heroMetricsStrip"></div>
+      <p class="muted small m0" id="heroNote"></p>
+    </div>
+
+    <div class="callout warn reveal hide-in-video">
+      <b>v4.1 Dürüst Kıyas & Araç Seti:</b> AI'ı her yere körlemesine koymuyoruz. Önce puant öncesi ön boşaltma yapan güçlü <code>B2+</code> kuralına karşı ölçüyoruz: bugünkü debide LP ek katkısı <b>%1,3</b> (tasarımda <b>%5,1</b>); asıl fiziksel belirleyici depo hacmi (1.000 m³ depo tasarım debisinde puantı tek başına taşıyamıyor). <code>toolkit.py</code> araç setiyle bu yöntem her şehir/bina pompa hattına saatler içinde uygulanabilir.
+    </div>
+  </div>
+</section>
+
+<!-- 2. PATLATILMIŞ ÇÖZÜM ŞEMASI (EXPLODED VIEW — VİDEODAKİ FİLTRE ŞEMASI GİBİ) -->
+<section id="cozum" class="alt">
+  <div class="wrap">
+    <span class="sec-tag">KATMANLI ÇÖZÜM MİMARİSİ</span>
+    <h2 class="sec">Yapay zekâ nerede çalışır, nerede durur?</h2>
+    <p class="sec-lead">Her katmanın görevi net. Bir katmana tıklayın; girdisini, çıktısını ve Karapınar–Meke vakasındaki somut etkisini görün.</p>
+
+    <div class="exploded-grid reveal">
+      <div class="exploded-layers" id="explodedLayers">
+        <button class="ex-layer active" data-layer="0">
+          <span class="ex-num">1</span>
+          <div class="ex-body">
+            <div class="ex-title">Gerçek Veri & Hidrolik Fizik <i class="tag slate">A-R / B / D</i></div>
+            <div class="ex-sub">11 yıllık ERA5 hava verisi, EPDK 2026 tarifesi, Darcy–Weisbach sürtünme kaybı</div>
+          </div>
+        </button>
+        <button class="ex-layer" data-layer="1">
+          <span class="ex-num">2</span>
+          <div class="ex-body">
+            <div class="ex-title">Pompa Çizelgesi Optimizasyonu <i class="tag water">AI · 24s LP</i></div>
+            <div class="ex-sub">Hangi pompa (0 / 1 / 2 paralel), ne zaman çalışacak? Güneş + tarife + depo bandı</div>
+          </div>
+        </button>
+        <button class="ex-layer" data-layer="2">
+          <span class="ex-num">3</span>
+          <div class="ex-body">
+            <div class="ex-title">Kalite Guardrail'i <i class="tag wilo">Sabit Kural · AI Değil</i></div>
+            <div class="ex-sub">TP, TN, EC ve sensör sağlığı sınır dışındaysa göle aktarımı bekletir veya durdurur</div>
+          </div>
+        </button>
+        <button class="ex-layer" data-layer="3">
+          <span class="ex-num">4</span>
+          <div class="ex-body">
+            <div class="ex-title">Pompa & Sensör Arıza İzleme <i class="tag coral">AI · CUSUM</i></div>
+            <div class="ex-sub">Enerji + kütle dengesi artıklarıyla pompa aşınması vs sensör hatasını ayırır</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="card exploded-detail glass" id="explodedDetail"></div>
+    </div>
+
+    <div class="grid2 mt-24 reveal">
+      <div class="card">
+        <h3>⚙️ Wilo Hidrolik Ödünleşimi: 1 Pompa vs 2 Paralel Pompa</h3>
+        <p class="muted small">8,6 km DN400 hatta debi 2 katına çıkınca sürtünme kaybı ~4 kat artar. Optimizasyon, ucuz tarife kazancı ile artan hat kaybını birlikte dengeler.</p>
+        <div class="chartbox short" id="chHydraulic"></div>
+      </div>
+      <div class="card">
+        <h3>⏱️ Depo Hacmine Göre Kaydırma Esnekliği (Saat)</h3>
+        <p class="muted small">Suyu pompadan önce depoda ne kadar bekletebilirsek, güneşli ve ucuz saatlere o kadar esnek kaydırabiliriz.</p>
+        <div class="chartbox short" id="chBuffer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CANLI DİJİTAL İKİZ SİMÜLATÖRÜ -->
+<section id="ikiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-tag">CANLI DİJİTAL İKİZ · VİDEO DEMO SAHNESİ</span>
+        <h2 class="sec">Karapınar–Meke Hattını Canlı İzleyin</h2>
+        <p class="sec-lead">7–14 Temmuz 2025 verisini saat saat oynatın. MekeFlow'un güneş yükselince iki pompayı nasıl devreye aldığını, akşam puant tarifede nasıl durduğunu ve depoyu %10–%90 bandında nasıl yönettiğini görün.</p>
+      </div>
+      <div class="seg" id="segSimPol"></div>
+    </div>
+
+    <div class="card twin-card glass reveal">
+      <div class="twin-stage">
+        <svg id="twinSvg" viewBox="0 0 1000 330" role="img" aria-label="Karapınar Meke su iletim hattı dijital ikizi">
+          <defs>
+            <linearGradient id="gPipeWater" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+            <linearGradient id="gTankWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="gSolar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+            <linearGradient id="gLake" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0891b2"/>
+              <stop offset="100%" stop-color="#009c82"/>
+            </linearGradient>
+            <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="clipTank">
+              <rect x="176" y="130" width="98" height="114" rx="8"/>
+            </clipPath>
+          </defs>
+
+          <!-- Güneş & Tarife -->
+          <g transform="translate(360, 22)">
+            <rect x="0" y="0" width="165" height="68" rx="12" class="tw-box tw-solar-box"/>
+            <g transform="translate(32, 34)">
+              <circle id="twSunGlow" r="20" fill="#f59e0b" opacity="0.2"/>
+              <circle id="twSunCore" r="11" fill="url(#gSolar)"/>
+              <g id="twSunRays" stroke="#fbbf24" stroke-width="2" stroke-linecap="round">
+                <line x1="0" y1="-17" x2="0" y2="-14"/><line x1="0" y1="14" x2="0" y2="17"/>
+                <line x1="-17" y1="0" x2="-14" y2="0"/><line x1="14" y1="0" x2="17" y2="0"/>
+                <line x1="-12" y1="-12" x2="-10" y2="-10"/><line x1="10" y1="10" x2="12" y2="12"/>
+                <line x1="-12" y1="12" x2="-10" y2="10"/><line x1="10" y1="-10" x2="12" y2="-12"/>
+              </g>
+            </g>
+            <text x="60" y="25" class="tw-label-sm">GÜNEŞ PAYI</text>
+            <text x="60" y="48" id="twSolarTxt" class="tw-val-solar">0 kW</text>
+          </g>
+
+          <g transform="translate(545, 22)">
+            <rect x="0" y="0" width="165" height="68" rx="12" class="tw-box"/>
+            <text x="16" y="25" class="tw-label-sm">ŞEBEKE TARİFESİ</text>
+            <text x="16" y="48" id="twTariffTxt" class="tw-val">0,00 TL/kWh</text>
+            <rect x="112" y="12" width="44" height="18" rx="9" id="twTariffBadge" fill="#10b981"/>
+            <text x="134" y="24" text-anchor="middle" id="twTariffTag" fill="#fff" font-size="9.5" font-weight="700">UCUZ</text>
+          </g>
+
+          <path d="M442 90 L442 135" class="tw-wire" id="twWireSolar"/>
+          <path d="M627 90 L627 112 L470 112 L470 135" class="tw-wire" id="twWireGrid"/>
+
+          <!-- 1. Karapınar AAT -->
+          <g transform="translate(20, 146)">
+            <rect x="0" y="0" width="112" height="90" rx="12" class="tw-box"/>
+            <text x="56" y="28" text-anchor="middle" class="tw-title">Karapınar</text>
+            <text x="56" y="46" text-anchor="middle" class="tw-title">AAT</text>
+            <text x="56" y="68" text-anchor="middle" class="tw-sub">Geri Kazanım</text>
+            <text x="56" y="81" text-anchor="middle" class="tw-sub">4.500 m³/gün</text>
+          </g>
+
+          <line x1="132" y1="192" x2="174" y2="192" class="tw-pipe-bg"/>
+          <line x1="132" y1="192" x2="174" y2="192" class="tw-pipe-flow slow"/>
+
+          <!-- 2. Tesis Deposu -->
+          <g>
+            <rect x="174" y="128" width="102" height="118" rx="10" class="tw-box"/>
+            <line x1="176" y1="141" x2="274" y2="141" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1" opacity="0.7"/>
+            <line x1="176" y1="232" x2="274" y2="232" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1" opacity="0.7"/>
+            <g clip-path="url(#clipTank)">
+              <rect id="twTankFill" x="176" y="185" width="98" height="60" fill="url(#gTankWater)"/>
+              <path id="twTankWave" d="M170 185 Q195 180 220 185 T278 185 L278 250 L170 250 Z" fill="#7dd3fc" opacity="0.35"/>
+            </g>
+            <text x="225" y="120" text-anchor="middle" class="tw-label-sm">TESİS DEPOSU (1.000 m³)</text>
+            <text x="225" y="190" text-anchor="middle" id="twTankPct" class="tw-tank-num">%50</text>
+            <text x="225" y="263" text-anchor="middle" class="tw-sub">Güvenli bant: %10–%90</text>
+          </g>
+
+          <line x1="276" y1="192" x2="348" y2="192" class="tw-pipe-bg"/>
+          <line x1="276" y1="192" x2="348" y2="192" class="tw-pipe-flow" id="twPipePre"/>
+
+          <!-- 3. Terfi Pompaları (2+1) -->
+          <g transform="translate(348, 136)">
+            <rect x="0" y="0" width="184" height="112" rx="14" class="tw-box tw-pump-box"/>
+            <text x="92" y="20" text-anchor="middle" class="tw-label-sm">TERFİ POMPALARI (2+1)</text>
+            <g id="twPump1" transform="translate(46, 62)">
+              <circle r="22" class="tw-pump-ring"/>
+              <g class="tw-impeller">
+                <path d="M0 -13 C5 -13 6 -4 0 0 C-6 -4 -5 -13 0 -13 Z" fill="currentColor"/>
+                <path d="M13 0 C13 5 4 6 0 0 C4 -6 13 -5 13 0 Z" fill="currentColor"/>
+                <path d="M0 13 C-5 13 -6 4 0 0 C6 4 5 13 0 13 Z" fill="currentColor"/>
+                <path d="M-13 0 C-13 -5 -4 -6 0 0 C-4 6 -13 5 -13 0 Z" fill="currentColor"/>
+                <circle r="4" fill="#fff"/>
+              </g>
+              <text x="0" y="36" text-anchor="middle" class="tw-sub">P1 · 216</text>
+            </g>
+            <g id="twPump2" transform="translate(104, 62)">
+              <circle r="22" class="tw-pump-ring"/>
+              <g class="tw-impeller">
+                <path d="M0 -13 C5 -13 6 -4 0 0 C-6 -4 -5 -13 0 -13 Z" fill="currentColor"/>
+                <path d="M13 0 C13 5 4 6 0 0 C4 -6 13 -5 13 0 Z" fill="currentColor"/>
+                <path d="M0 13 C-5 13 -6 4 0 0 C6 4 5 13 0 13 Z" fill="currentColor"/>
+                <path d="M-13 0 C-13 -5 -4 -6 0 0 C-4 6 -13 5 -13 0 Z" fill="currentColor"/>
+                <circle r="4" fill="#fff"/>
+              </g>
+              <text x="0" y="36" text-anchor="middle" class="tw-sub">P2 · 216</text>
+            </g>
+            <g transform="translate(154, 62)" opacity="0.45">
+              <circle r="15" class="tw-pump-ring"/>
+              <text x="0" y="4" text-anchor="middle" class="tw-sub" font-weight="700">Y</text>
+              <text x="0" y="36" text-anchor="middle" class="tw-sub">Yedek</text>
+            </g>
+          </g>
+
+          <!-- 4. Ana Hat -->
+          <line x1="532" y1="192" x2="730" y2="192" class="tw-pipe-bg"/>
+          <line x1="532" y1="192" x2="730" y2="192" class="tw-pipe-flow" id="twPipeMain"/>
+          <rect x="576" y="164" width="110" height="20" rx="10" class="tw-pill-bg"/>
+          <text x="631" y="177" text-anchor="middle" id="twFlowTxt" class="tw-pill-txt">0 m³/sa</text>
+          <text x="631" y="213" text-anchor="middle" class="tw-sub">8,6 km · DN400 sfero döküm</text>
+
+          <!-- 5. Hat Sonu Deposu -->
+          <g transform="translate(730, 146)">
+            <rect x="0" y="0" width="96" height="90" rx="12" class="tw-box"/>
+            <circle cx="48" cy="24" r="7" fill="#10b981" filter="url(#glowCyan)"/>
+            <text x="48" y="48" text-anchor="middle" class="tw-title">5.000 m³</text>
+            <text x="48" y="64" text-anchor="middle" class="tw-sub">Hat Sonu</text>
+            <text x="48" y="79" text-anchor="middle" class="tw-sub" fill="#10b981">Kalite: İZİN</text>
+          </g>
+
+          <!-- Meke Gölü -->
+          <path d="M826 174 L868 174" class="tw-pipe-bg"/>
+          <path d="M826 174 L868 174" class="tw-pipe-flow" id="twPipeLake"/>
+          <g transform="translate(868, 122)">
+            <ellipse cx="56" cy="52" rx="54" ry="34" fill="url(#gLake)" opacity="0.28" stroke="#06b6d4" stroke-width="2"/>
+            <ellipse cx="56" cy="52" rx="34" ry="20" fill="url(#gLake)" opacity="0.6"/>
+            <circle cx="56" cy="52" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="56" y="102" text-anchor="middle" class="tw-title">Meke Gölü</text>
+            <text x="56" y="116" text-anchor="middle" class="tw-sub">~1,9 km deşarj</text>
+          </g>
+
+          <!-- Sulama -->
+          <path d="M778 236 L778 286 L868 286" class="tw-pipe-bg"/>
+          <path d="M778 236 L778 286 L868 286" class="tw-pipe-flow irr" id="twPipeIrr"/>
+          <g transform="translate(868, 262)">
+            <rect x="0" y="0" width="112" height="48" rx="10" class="tw-box"/>
+            <text x="56" y="21" text-anchor="middle" class="tw-title">🌿 Sulama</text>
+            <text x="56" y="38" text-anchor="middle" id="twIrrTxt" class="tw-sub">Kapalı</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sim-controls">
+        <button class="btn-play" id="btnSimPlay">▶ Oynat</button>
+        <button class="btn-speed" id="btnSimSpeed">1x</button>
+        <div class="sim-slider-wrap">
+          <input type="range" id="simSlider" min="0" max="167" value="12" aria-label="Simülasyon saati">
+          <div class="sim-time-row">
+            <span id="simClock" class="sim-clock">07.07 12:00</span>
+            <span id="simStatusMsg" class="muted small">Güneşli saat · MekeFlow paralel pompalamayla maliyeti düşürüyor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tele-grid">
+        <div class="tele-item"><span class="tele-k">Basılan Debi</span><span class="tele-v" id="telFlow">—</span></div>
+        <div class="tele-item"><span class="tele-k">Depo Seviyesi</span><span class="tele-v" id="telLevel">—</span></div>
+        <div class="tele-item"><span class="tele-k">Kalan Güneş</span><span class="tele-v solar" id="telSolar">—</span></div>
+        <div class="tele-item"><span class="tele-k">Şebeke Fiyatı</span><span class="tele-v" id="telPrice">—</span></div>
+        <div class="tele-item accent"><span class="tele-k">Aktif Pompa Modu</span><span class="tele-v" id="telMode">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. HAFTALIK SENKRONİZE ÇİZELGE -->
+<section id="cizelge" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-tag">SAATLİK POMPA PLANI</span>
+        <h2 class="sec">Senkronize pompa çizelgesi</h2>
+        <p class="sec-lead">Net okunması için <b>48 saatlik yakın planla</b> açılır; tek tıkla 24 saate veya tüm haftaya geçin. İmleç üç grafikte birlikte hareket eder.</p>
+      </div>
+      <div class="seg" id="segWeekRange" role="tablist" aria-label="Zaman aralığı"></div>
+    </div>
+
+    <div class="legend" id="legendPol"></div>
+
+    <div class="card chart reveal">
+      <div class="chart-title-row">
+        <h3>1. Basılan debi (m³/sa)</h3>
+        <span class="chart-badge"><span class="sw-sm" style="background:rgba(16,185,129,.25)"></span> Yeşil gölge: Sulama penceresi · Kesikli: B0</span>
+      </div>
+      <div class="chartbox" id="chPump"></div>
+    </div>
+
+    <div class="card chart reveal">
+      <div class="chart-title-row">
+        <h3>2. Tesis deposu seviyesi (%)</h3>
+        <span class="chart-badge">Kesikli çizgiler: %10–%90 güvenli işletme bandı</span>
+      </div>
+      <div class="chartbox" id="chLevel"></div>
+    </div>
+
+    <div class="card chart reveal">
+      <div class="chart-title-row">
+        <h3>3. Şebeke fiyatı (TL/kWh) ve pompalara kalan güneş (kW)</h3>
+        <span class="chart-badge"><span class="sw-sm" style="background:rgba(245,158,11,.35)"></span> Altın alan: Güneş (sağ eksen)</span>
+      </div>
+      <div class="chartbox" id="chPrice"></div>
+    </div>
+
+    <div class="tbl-wrap reveal"><table id="tblWeek" class="tbl"></table></div>
+  </div>
+</section>
+
+<!-- 5. 36 SENARYO ISI HARİTASI -->
+<section id="senaryo">
+  <div class="wrap">
+    <span class="sec-tag">PARAMETRİK DUYARLILIK</span>
+    <h2 class="sec">36 Senaryo Isı Haritası</h2>
+    <p class="sec-lead">Farklı depo hacmi, güneş payı, mahsuplaşma ve tarife koşullarında kazanç %0 ile %95 arasında değişir. <b>Herhangi bir hücreye tıklayın</b>, o senaryonun maliyet dağılımını anında görün.</p>
+
+    <div class="card reveal">
+      <div class="card-head">
+        <h3>MekeFlow'un B0'a Göre Maliyet Kazancı (%)</h3>
+        <div class="heat-legend"><span>%0</span><span class="heat-grad"></span><span>−%95</span></div>
+      </div>
+      <div class="heatmap-wrap" id="heatmapHost"></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="filters two" id="filtMat"></div>
+      <div id="matBars" class="bars"></div>
+      <div class="grid2 mt-18">
+        <div class="stat small"><span class="num" id="mxB0">—</span><span class="lab">MekeFlow, B0'a (seviye aç/kapa) göre</span></div>
+        <div class="stat small accent"><span class="num" id="mxB2">—</span><span class="lab">MekeFlow, B2+'a (güçlü kural) göre</span></div>
+      </div>
+      <p class="muted small m0 mt-10" id="matRange"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. KALİTE GUARDRAIL'İ -->
+<section id="kalite" class="alt">
+  <div class="wrap">
+    <span class="sec-tag">GÜVENLİK KATMANI (KURAL)</span>
+    <h2 class="sec">Kalite guardrail'i & baypas koruması</h2>
+    <p class="sec-lead">Dört kontrollü kalite/sensör olayı. Kalite kuralları AI'ın üstünde sabit bir kalkan gibi durur; sınır dışı su göle asla gönderilmez.</p>
+
+    <div class="card reveal">
+      <h3>168 Saatlik Kalite Durum Şeridi</h3>
+      <div class="strip" id="strip"></div>
+      <div class="strip-axis"><span>7 Tem</span><span>9 Tem</span><span>11 Tem</span><span>13 Tem</span></div>
+      <div class="legend" id="legendState"></div>
+      <div id="stripInfo" class="strip-info-box">Bir saatin üzerine gelin: durum ve nedeni burada görünür.</div>
+    </div>
+
+    <div class="card chart reveal">
+      <div class="chart-title-row">
+        <h3>Kalite Olayları Sırasında Depo Seviyesi (%): B0 vs MekeFlow</h3>
+        <span class="chart-badge">MekeFlow olay öncesi/sonrası depoyu dengeler</span>
+      </div>
+      <div class="chartbox" id="chGuardLevel"></div>
+    </div>
+
+    <div class="grid2 reveal">
+      <div class="card">
+        <h3>Saat Dağılımı (168 Saat)</h3>
+        <div class="donut-row">
+          <div id="stateDonut" class="donut-box"></div>
+          <div id="stateBars" class="bars flex1"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Baypas Edilen Su (m³/hafta)</h3>
+        <div id="bypassBars" class="bars"></div>
+        <div class="mini-highlight mt-14">
+          <b>536 m³ (%22,5) daha az baypas:</b> Depo taşmasını azaltarak daha fazla geri kazanılmış suyun güvenli saatlerde aktarılmasını sağlar.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ARIZA VE SENSÖR İZLEME -->
+<section id="anomali">
+  <div class="wrap">
+    <span class="sec-tag">ERKEN UYARI (AI)</span>
+    <h2 class="sec">Arıza ve sensör izleme</h2>
+    <p class="sec-lead">Enerji, debi ve kütle dengesi artıklarını birlikte izleyerek <b>pompa verim kaybı</b> ile <b>sensör hatasını</b> ayırır; yanlış pompanın durdurulmasını önler.</p>
+
+    <div class="card reveal">
+      <div class="card-head">
+        <h3>Artık Zaman Serileri (z-skoru) ve CUSUM Alarm Bandı</h3>
+        <div class="seg" id="segAriza"></div>
+      </div>
+      <div class="chartbox" id="chAnom"></div>
+      <div class="legend mt-10" id="legendAnom"></div>
+      <p id="anomInfo" class="anom-summary"></p>
+    </div>
+
+    <div class="grid2 reveal">
+      <div class="card">
+        <h3>CUSUM (AI) vs Kural Tabanlı Yakalama (%)</h3>
+        <p class="muted small">7 farklı gürültü modeli ortalaması. En belirgin üstünlük seviye sensörü donmasında (%60 vs %2).</p>
+        <div class="chartbox short" id="chRobBar"></div>
+      </div>
+      <div class="card">
+        <h3>Gürültüye Dayanıklılık & Açık Sorun</h3>
+        <div class="tbl-wrap"><table class="tbl compact" id="tblFa"></table></div>
+        <div class="callout warn compact-callout">
+          <b>Açık sorun:</b> Ardışık bağımlı (AR1) gürültüde CUSUM yanlış alarmı ~1'den ~300'e çıkıyor. Gerçek saha verisinde ilk çözülecek konudur.
+        </div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap reveal hide-in-video"><table class="tbl" id="tblRob"></table></div>
+  </div>
+</section>
+
+<!-- 8. SU BÜTÇESİ & METEOROLOJİ -->
+<section id="su" class="alt">
+  <div class="wrap">
+    <span class="sec-tag">HAVZA BAĞLAMI & 11 YILLIK İKLİM</span>
+    <h2 class="sec">Su bütçesi ve ERA5 meteoroloji</h2>
+    <p class="sec-lead">Aktarılan su buharlaşmayı karşılıyor mu? Buharlaşma kaynağına göre net yüzey kaybı girişin %8–41'i; asıl bilinmeyen terim sızma.</p>
+
+    <div class="card reveal">
+      <div class="filters" id="filtSu"></div>
+      <div id="suBar" class="stack"></div>
+      <div class="legend" id="legendSu"></div>
+      <p class="small m0" id="suInfo"></p>
+    </div>
+
+    <div class="callout reveal">
+      <b>Sistem düşüncesi uyarısı:</b> <i>Dolu göl yanılsaması</i> — göl seviyesinin yükselmesi havzadaki yeraltı suyu çekiminin azaldığı anlamına gelmez. Ayrıca tesiste ters ozmoz bulunduğu için acı su gölü olan Meke'de risk tuzun fazlası değil <b>azlığıdır</b>.
+    </div>
+
+    <div class="grid2 reveal">
+      <div class="card">
+        <h3>Karapınar Yıllık Yağış (mm) — ERA5 (2015–2025)</h3>
+        <div class="chartbox short" id="chMeteo"></div>
+        <p class="muted small m0" id="meteoNote"></p>
+      </div>
+      <div class="card">
+        <h3>Aylık İklim Denetimi: ERA5 Meke vs MGM Konya</h3>
+        <p class="muted small">Çubuklar yağış (mm), çizgiler ortalama sıcaklık (°C).</p>
+        <div class="chartbox short" id="chMgmMonthly"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ETKİ, ÖLÇEKLENEBİLİRLİK & HAT BİLGİLERİ ("THE IMPACT?") -->
+<section id="etki">
+  <div class="wrap">
+    <span class="sec-tag">THE IMPACT · TOPLUM, ŞEHİR & ÖLÇEK</span>
+    <h2 class="sec">Etki ve ölçeklenebilirlik</h2>
+    <p class="sec-lead">Karapınar–Meke ilk gerçek vakamız; ancak MekeFlow'un parametrik çekirdeği Türkiye'de 2030'a kadar kurulacak tüm geri kazanılmış su terfi hatlarına uyarlanabilir.</p>
+
+    <div class="impact-grid reveal">
+      <div class="impact-card">
+        <div class="imp-ico">🏛️</div>
+        <h3>Belediyeler & Su İdareleri</h3>
+        <p>Hat açılmadan önce işletme kurallarını sıfır riskle test etme; tarife ve güneş uyumuyla <b>%16'ya varan</b> (36 senaryoda %0–%95) işletme tasarrufu.</p>
+      </div>
+      <div class="impact-card">
+        <div class="imp-ico">👷</div>
+        <h3>Tesis Operatörleri</h3>
+        <p>Enerji ve kütle dengesiyle pompa aşınması vs sensör hatasını ayırarak yanlış durdurmaları önler; 7/24 şeffaf karar desteği sunar.</p>
+      </div>
+      <div class="impact-card">
+        <div class="imp-ico">💧</div>
+        <h3>Su Güvenliği & Toplum</h3>
+        <p>Kalite olaylarında <b>%22,5 daha az baypas kaybı</b>; göle asla sınır dışı su gitmez; Karapınar yeşil alan sulaması ve Meke ekoturizmi desteklenir.</p>
+      </div>
+      <div class="impact-card">
+        <div class="imp-ico">🌍</div>
+        <h3>Ulusal Ölçek (%4 → %15)</h3>
+        <p>Pompa eğrisi, depo hacmi ve tarife parametrik olarak değiştirildiğinde her şehrin geri kazanım hattına tak-çalıştır dijital ikiz olarak kurulabilir.</p>
+      </div>
+    </div>
+
+    <div class="grid2 mt-24 reveal hide-in-video">
+      <div class="card">
+        <h3>🏗️ Karapınar–Meke Altyapısı (KOSKİ ESIA, Ekim 2026)</h3>
+        <dl class="dl">
+          <dt>Ana iletim hattı</dt><dd>~8,6 km, DN400 sfero döküm <span class="src ok">resmî</span></dd>
+          <dt>Pompalar</dt><dd>2 çalışan + 1 yedek, 216 m³/sa <span class="src ok">resmî tasarım</span></dd>
+          <dt>Hat sonu deposu</dt><dd>5.000 m³ (planlanan) <span class="src ok">resmî</span></dd>
+          <dt>Deşarj & sulama</dt><dd>~1,9 km göl hattı + ~2,6 km sulama kolu <span class="src ok">resmî</span></dd>
+          <dt>Takvim</dt><dd>İhale Ekim–Aralık 2026, inşaat 2027–2028 <span class="src ok">resmî</span></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>🔍 İlk Test Planı (KOSKİ'den Doğrulanacaklar)</h3>
+        <ul class="issues">
+          <li><b>Pompa elektriği:</b> mevcut şebeke mi, 3 MW güneş santrali mi?</li>
+          <li><b>Pompa eğrisi & basma yüksekliği:</b> gerçek Wilo/pompa çalışma noktası.</li>
+          <li><b>Tesis deposu bandı:</b> mevcut havuzların kullanılabilir hacmi.</li>
+          <li><b>Saatlik giriş kaydı:</b> gelince ML debi tahmini yeniden test edilecek.</li>
+          <li><b>EC / tuzluluk eşiği:</b> uzman ve izin makamı tarafından tanımlanacak.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal hide-in-video">
+      <div class="card-head">
+        <div>
+          <h3>Hazır Senaryonun Varsayımları</h3>
+          <p class="muted small m0">Doğrulanamayan her değer adı açık bir senaryodur; kodda gizli varsayılan yoktur.</p>
+        </div>
+        <button class="btn-mini" id="toggleVarsBtn">Tabloyu Göster (25 parametre)</button>
+      </div>
+      <div class="tbl-wrap" id="varsWrap" hidden><table class="tbl compact" id="tblVars"></table></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>MekeFlow AI v3</b> — Geri kazanılmış su terfi hatları için işletme öncesi dijital ikiz (İlk gerçek vaka: Karapınar–Meke).</p>
+    <p class="muted small">Veri: <code>mekeflow_v4/results/</code> (<span id="ftDate"></span>) · Hava verisi: Open-Meteo ERA5/ERA5-Land (2015–2025) · Hat bilgileri: KOSKİ ESIA/ÇSED (Ekim 2026).</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
